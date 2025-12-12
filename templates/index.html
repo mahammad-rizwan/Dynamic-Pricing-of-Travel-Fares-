@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Pricing Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Dynamic Ride Cost Prediction</h2>
+
+        <form method="POST">
+            <label>Number of Riders</label>
+            <input type="number" name="riders" required>
+
+            <label>Number of Drivers</label>
+            <input type="number" name="drivers" required>
+
+            <label>Vehicle Type</label>
+            <select name="vehicle_type">
+                <option value="Economy">Economy</option>
+                <option value="Premium">Premium</option>
+            </select>
+
+            <label>Expected Ride Duration (minutes)</label>
+            <input type="number" name="duration" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if predicted_price is not none %}
+            <div class="result">
+                <h3>Predicted Ride Cost: ₹ {{ predicted_price|round(2) }}</h3>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
